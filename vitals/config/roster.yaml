@@ -1,0 +1,22 @@
+# Equipo en Git — solo entradas reales. No commitear datos de ejemplo.
+# Humanos: los agrega /yo (skill dt-session). Agentes: kind: agent, alta pending + owner humano.
+# Contrato de agentes e inbox: vitals/specs/agent-inbox.md
+version: 1
+updated: "2026-12-24T10:53:48-03:00"
+team:
+  - id: cuchu
+    name: "Cuchu"
+    role: "Desarrollador"
+    email: "elcuchu@gmail.com"
+    registered_at: "2026-12-24T10:44:15-03:00"
+  - id: redes-board-dt
+    kind: agent
+    name: Redes Board DT
+    owner: cuchu
+    runtime: antigravity
+    scope: Orquestacion DT, documentacion local y propuestas de mejora en redes-board
+      (sin editar protocolos sin aprobacion del owner)
+    status: active
+    status_at: "2026-12-24T10:53:48-03:00"
+    status_by: "cuchu"
+    registered_at: '2026-12-24T10:53:48-03:00'

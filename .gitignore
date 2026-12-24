@@ -1,0 +1,91 @@
+# Video masters (demasiado pesados para Git; el README usa MP4 comprimido + release)
+assets/*.mov
+
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# Environment
+.env
+.env.local
+.env.*.local
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# Logs
+*.log
+logs/
+
+# Vitals — local only (plantillas en repo; valores reales no viajan por Git)
+vitals/workspace.yaml
+vitals/ops/session.yaml
+vitals/ops/dt-upstream-state.md
+vitals/ops/canonical-checkout.yaml
+vitals/ops/collaboration.local.yaml
+vitals/ops/context-profile.yaml
+vitals/ops/modos.yaml
+vitals/ops/guardrails.local.yaml
+vitals/ops/verification-last.yaml
+vitals/ops/perfil-operador.yaml
+vitals/charter/proyecto.local.md
+.cursor/settings.json
+.cursor/rules/99-perfil-local.mdc
+.claude/rules/99-perfil-local.md
+.agents/rules/99-perfil-local.md
+
+# Borradores personales temporales (si usás vitals/work/inbox/)
+vitals/work/inbox/**/draft-*
+# Notas privadas (uso vida / asistente) — no versionar
+vitals/work/inbox/**/private/
+
+# Auditorías de seguridad (/hack) — mapa de debilidades: nunca al remoto
+vitals/work/audits/*
+!vitals/work/audits/README.md
+canvases/*hack-audit*
+
+# Credenciales
+*.credentials
+client_secret*.json
+**/google-credentials.json
+**/google-token.json
+
+# Marketing — contexto por proyecto (skill product-marketing)
+.agents/product-marketing.md
+
+# Atelier — contexto de diseño unificado (skill design-context)
+.agents/design-context.md
+.agents/design-system/
+# Red: rutas legacy que el DT no lee; nunca versionar
+.claude/design-context.md
+.claude/product-marketing.md
+
+# Demos temporales con marca (Atelier) — no versionar en plantilla
+.cursor/skills/design/templates/preview/examples/
+.agent/skills/design/templates/preview/examples/
+
+# Generaciones locales (nunca en plantilla clonable)
+output/
+brag-output*/
+*.recordly
+tools/**/node_modules/
+tools/**/out/
+
+# Impeccable — cache local del detector
+.impeccable/hook.cache.json

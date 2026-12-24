@@ -1,0 +1,312 @@
+# Catálogo de documentos (ARTEFACTO derivado — no editar a mano)
+# Generado por scripts/sync-catalog.rb desde el frontmatter de docs/**/*.md
+# Convención id: DOC-<DOMINIO>-<NNN> — ver id-registry.md
+
+version: 1
+updated: "2026-12-24"
+documents:
+  - id: DOC-ARCH-002
+    title: "Arquitectura de la capacidad Atelier"
+    path: 04_architecture/atelier-capability.md
+    type: architecture
+    tags: [design, architecture, atelier, impeccable]
+  - id: DOC-ARCH-003
+    title: "Arquitectura de redes-board (Firebase + MCP remoto)"
+    path: 04_architecture/arquitectura-redes-board.md
+    type: architecture
+    tags: [redes-board, architecture, firebase, mcp, security]
+  - id: DOC-CONCEPT-001
+    title: "Vitals — telemetría y normativa del Director Técnico"
+    path: 01_concepts/dt-vitals.md
+    type: concept
+    tags: [vitals, dt, orchestration, pulse]
+  - id: DOC-CONCEPT-002
+    title: "Modelo operativo — Paid Media y Redes Orgánicas"
+    path: 01_concepts/modelo-operativo-paid-y-organico.md
+    type: concept
+    tags: [redes-board, concept, domain-model, paid-media, social-organic]
+  - id: DOC-DEC-001
+    title: "ADR-001: Convergencia en AGENTS.md + Skills como estándar multi-IDE"
+    path: 05_decisions/adr-001-convergencia-agents-skills.md
+    type: decision
+    tags: [adr, multi-ide, skills]
+  - id: DOC-DEC-002
+    title: "ADR-002: Orden continuo — loop autónomo siempre activo"
+    path: 05_decisions/adr-002-orden-continuo-loop-autonomo.md
+    type: decision
+    tags: [adr, autonomy, order]
+  - id: DOC-DEC-003
+    title: "ADR-003 — Atelier design intelligence nativo"
+    path: 05_decisions/adr-design-atelier.md
+    type: decision
+    tags: [adr, design, atelier]
+  - id: DOC-DEC-004
+    title: "ADR-004 — Vendor Impeccable para Atelier 2.0"
+    path: 05_decisions/adr-atelier-impeccable-vendor.md
+    type: decision
+    tags: [adr, design, atelier, impeccable]
+  - id: DOC-DEC-005
+    title: "ADR-005: Optimización de contexto — reglas condicionales y skills tácticas"
+    path: 05_decisions/adr-005-optimizacion-contexto-dt.md
+    type: decision
+    tags: [adr, context, tokens, rules]
+  - id: DOC-DEC-006
+    title: "ADR-006: El DT no incluye Gmail, Drive ni Calendar"
+    path: 05_decisions/adr-006-sin-integracion-google.md
+    type: decision
+    tags: [adr, google, mcp]
+  - id: DOC-DEC-007
+    title: "ADR-007: Agentes miembro e inbox en Git"
+    path: 05_decisions/adr-007-agentes-miembro-inbox.md
+    type: decision
+    tags: [adr, agents, roster, inbox]
+  - id: DOC-DEC-008
+    title: "ADR-008: Firebase + MCP remoto con PAT sin acoplamiento a repos Git"
+    path: 05_decisions/adr-008-firebase-y-mcp-remoto-sin-acoplamiento-git.md
+    type: decision
+    tags: [adr, redes-board, firebase, mcp, auth]
+  - id: DOC-DESIGN-001
+    title: "Atelier — design intelligence en El DT"
+    path: 01_concepts/design-atelier-el-dt.md
+    type: concept
+    tags: [design, atelier, ui, ux]
+  - id: DOC-DESIGN-002
+    title: "Ficha de marca del proyecto"
+    path: 03_reference/marca-proyecto.md
+    type: reference
+    tags: [design, brand, reference]
+  - id: DOC-GLOSS-001
+    title: "Glosario y taxonomía de redes-board"
+    path: 07_glossary/glosario-redes-board.md
+    type: glossary
+    tags: [redes-board, glossary, taxonomy]
+  - id: DOC-GUIDE-001
+    title: "Configuración multi-IDE — Cursor, Antigravity, Claude, Codex, Copilot"
+    path: 02_guides/ide-setup.md
+    type: guide
+    tags: [cursor, antigravity, claude, codex, copilot, setup]
+  - id: DOC-GUIDE-002
+    title: "Redirect: IDE setup movido"
+    path: IDE-SETUP.md
+    type: guide
+    tags: [redirect]
+  - id: DOC-GUIDE-003
+    title: "Adoptar El DT en un repositorio existente"
+    path: 02_guides/adopt-dt-in-existing-repo.md
+    type: guide
+    tags: [adoption, cursor, antigravity, dt]
+  - id: DOC-GUIDE-004
+    title: "Usar El DT como base de un proyecto (bootstrap / detach)"
+    path: 02_guides/usar-dt-como-base.md
+    type: guide
+    tags: [bootstrap, detach, git, setup]
+  - id: DOC-GUIDE-005
+    title: "Setup y uso de Atelier"
+    path: 02_guides/atelier-setup.md
+    type: guide
+    tags: [design, atelier, guide]
+  - id: DOC-GUIDE-006
+    title: "Primer setup El DT — post-clone sin saber Git"
+    path: 02_guides/primer-setup-dt.md
+    type: guide
+    tags: [onboarding, setup, bienvenida, first-run]
+  - id: DOC-GUIDE-007
+    title: "Actualizar el framework DT desde upstream"
+    path: 02_guides/actualizar-framework-dt.md
+    type: guide
+    tags: [upstream, actualizar-dt, git, framework]
+  - id: DOC-GUIDE-008
+    title: "Actualizar Impeccable en Atelier (maintainers)"
+    path: 02_guides/atelier-impeccable-sync.md
+    type: guide
+    tags: [atelier, impeccable, guide, vendor]
+  - id: DOC-GUIDE-010
+    title: "Integración de agentes — Paid Media y Redes Orgánicas"
+    path: 02_guides/integracion-agentes-paid-y-organico.md
+    type: guide
+    tags: [redes-board, guide, paid-media, social-organic, skills, google-sheets]
+  - id: DOC-GUIDE-016
+    title: "Capturar y ordenar conocimiento con /ordenar"
+    path: 02_guides/ordenar-captura-conocimiento.md
+    type: guide
+    tags: [documentation, ordenar, knowledge, dt]
+  - id: DOC-GUIDE-017
+    title: "Revisar antes de instalar algo externo"
+    path: 02_guides/revisar-instalacion.md
+    type: guide
+    tags: [security, plugins, mcp]
+  - id: DOC-GUIDE-018
+    title: "Instalar el toolchain de El DT (macOS y Windows)"
+    path: 02_guides/instalar-toolchain-dt.md
+    type: guide
+    tags: [setup, toolchain, macos, windows]
+  - id: DOC-META-001
+    title: "Protocolo de documentación orientada a IA"
+    path: 99_meta/protocolo-documentacion-ia.md
+    type: policy
+    tags: [documentation, ai, retrieval, metadata]
+  - id: DOC-META-002
+    title: "Registro de prefijos DOC-<DOMINIO>"
+    path: 99_meta/id-registry.md
+    type: reference
+    tags: [documentation, ids]
+  - id: DOC-OPS-001
+    title: "Colaboración Git en repos con El DT"
+    path: 06_operations/git-colaboracion-dt.md
+    type: runbook
+    tags: [git, collaboration, session]
+  - id: DOC-OV-001
+    title: "Portal de documentación del proyecto"
+    path: README.md
+    type: overview
+    tags: [documentation, index]
+  - id: DOC-OV-002
+    title: "Overview — índice de capa"
+    path: 00_overview/README.md
+    type: overview
+    tags: [overview]
+  - id: DOC-OV-003
+    title: "Conceptos — índice de capa"
+    path: 01_concepts/README.md
+    type: overview
+    tags: [concepts]
+  - id: DOC-OV-004
+    title: "Memoria del equipo — mecanismos DT, Git, sesiones y commands"
+    path: 00_overview/memoria-equipo-mecanismos-dt.md
+    type: overview
+    tags: [dt, evolution, multi-user, sessions, commands, gitignore, git, platform, brain, faq, checklist, bienvenida]
+  - id: DOC-OV-005
+    title: "Referencia — índice de capa"
+    path: 03_reference/README.md
+    type: overview
+    tags: [reference]
+  - id: DOC-OV-006
+    title: "Arquitectura — índice de capa"
+    path: 04_architecture/README.md
+    type: overview
+    tags: [architecture]
+  - id: DOC-OV-007
+    title: "Decisiones — índice de capa"
+    path: 05_decisions/README.md
+    type: overview
+    tags: [adr]
+  - id: DOC-OV-008
+    title: "Operaciones — índice de capa"
+    path: 06_operations/README.md
+    type: overview
+    tags: [operations]
+  - id: DOC-OV-009
+    title: "Glosario — índice de capa"
+    path: 07_glossary/README.md
+    type: overview
+    tags: [glossary]
+  - id: DOC-OV-010
+    title: "Guías — índice de capa"
+    path: 02_guides/README.md
+    type: overview
+    tags: [guides]
+  - id: DOC-OV-011
+    title: "Decisión ECC hacia El DT"
+    path: 00_overview/decision-ecc-dt.md
+    type: overview
+    tags: [ecc, research, framework]
+  - id: DOC-OV-012
+    title: "redes-board — Visión general y roadmap"
+    path: 00_overview/redes-board-overview.md
+    type: overview
+    tags: [redes-board, overview, roadmap, paid-media, social-organic]
+  - id: DOC-REF-001
+    title: "Referencia — sesión local y roster"
+    path: 03_reference/dt-session-roster.md
+    type: reference
+    tags: [session, roster, roles]
+  - id: DOC-REF-002
+    title: "Matriz del selector Atelier"
+    path: 03_reference/design-selector-matrix.md
+    type: reference
+    tags: [design, reference, selector]
+  - id: DOC-REF-003
+    title: "Registro de templates de estilo Atelier"
+    path: 03_reference/style-templates-registry.md
+    type: reference
+    tags: [design, reference, templates, atelier]
+  - id: DOC-REF-004
+    title: "Índice de plantillas Atelier"
+    path: 03_reference/atelier-templates-index.md
+    type: reference
+    tags: [design, reference, templates, atelier, index]
+  - id: DOC-REF-005
+    title: "Stack web canónico del DT (Firebase + Node)"
+    path: 03_reference/web-stack-default.md
+    type: reference
+    tags: [engineering, stack, firebase, node]
+  - id: DOC-REF-006
+    title: "Ingeniería reuse-first del DT"
+    path: 03_reference/engineering-reuse-default.md
+    type: reference
+    tags: [engineering, reuse, patterns, best-practices]
+  - id: DOC-REF-007
+    title: "Registro de tools reutilizables"
+    path: 03_reference/tools-registry.md
+    type: reference
+    tags: [tools, remotion, atelier, data, agents]
+  - id: DOC-REF-008
+    title: "Atelier detector y lock Impeccable"
+    path: 03_reference/atelier-detector-lock.md
+    type: reference
+    tags: [atelier, detector, impeccable]
+  - id: DOC-REF-009
+    title: "Confianza numérica del DT (numeric grounding)"
+    path: 03_reference/numeric-verification-default.md
+    type: reference
+    tags: [data, verification, numeric, trust]
+  - id: DOC-REF-010
+    title: "Auditoría de seguridad del DT (hack-audit)"
+    path: 03_reference/hack-audit-default.md
+    type: reference
+    tags: [security, audit, hack, vulnerabilities]
+  - id: DOC-REF-011
+    title: "Análisis de propuesta multi-modelo (/analisis-propuesta)"
+    path: 03_reference/analisis-propuesta.md
+    type: reference
+    tags: [planning, review, multi-agent, dt-commands]
+  - id: DOC-REF-012
+    title: "Auditoría legal del producto (/auditoria-legal)"
+    path: 03_reference/auditoria-legal.md
+    type: reference
+    tags: [legal, privacy, compliance, audit, rgpd]
+  - id: DOC-REF-020
+    title: "Guardrails DT"
+    path: 03_reference/guardrails.md
+    type: reference
+    tags: [security, guardrails, ecc]
+  - id: DOC-REF-021
+    title: "Verificación de cambios"
+    path: 03_reference/verificacion.md
+    type: reference
+    tags: [qa, verification]
+  - id: DOC-REF-022
+    title: "Entrevista de contexto"
+    path: 03_reference/entrevista.md
+    type: reference
+    tags: [onboarding, context, checkout-uso]
+  - id: DOC-REF-023
+    title: "ECC vs DT — comparativa de agentes"
+    path: 03_reference/ecc-comparativa-agentes.md
+    type: reference
+    tags: [ecc, agents, research]
+  - id: DOC-REF-024
+    title: "Modelo de datos Firestore — redes-board"
+    path: 03_reference/modelo-datos-firestore.md
+    type: reference
+    tags: [redes-board, firestore, schema, security-rules, indexes]
+  - id: DOC-REF-025
+    title: "Contrato MCP — redes-board-mcp"
+    path: 03_reference/contrato-mcp-redes-board.md
+    type: reference
+    tags: [redes-board, mcp, api-contract, streamable-http]
+  - id: DOC-REF-026
+    title: "Contrato UI — Dashboard web de redes-board"
+    path: 03_reference/contrato-ui-dashboard.md
+    type: reference
+    tags: [redes-board, ui, frontend, dashboard, react]
