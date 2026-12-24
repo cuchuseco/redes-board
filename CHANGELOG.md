@@ -7,6 +7,14 @@ Cada `/guardar` que bumpéa agrega una entrada acá y publica la misma nota en [
 Las notas salen del tag y del commit de esa versión. No hay releases inventados para números que no se taguearon.
 
 
+## [0.2.0] - 2026-12-24
+
+Minor. Base del monorepo, contratos Firestore y servidor MCP remoto listos y probados contra emulador local.
+
+- **Monorepo y contrato compartido:** workspaces npm (`packages/shared`, `functions`, `apps/web`, `skills-pack`) y `@redes-board/shared` con enums, utilidades (`normalizeSlug`, `buildInitiativeId`, `deriveDedupeKey`, `isInitiativeStale`) y esquemas Zod/TS de todas las colecciones y tools MCP (11 tests unitarios).
+- **Firebase local y seguridad:** `firebase.json`, `.firebaserc` (`demo-redes-board`), 6 índices compuestos en `firestore.indexes.json` y prototipo de `firestore.rules` validado contra emulador (7 tests).
+- **MCP remoto y auth PAT:** endpoint Streamable HTTP stateless (`POST /mcp`) exponiendo las 9 tools (`whoami`, `list_clients`, `upsert_client`, `list_initiatives`, `get_initiative`, `upsert_initiative`, `log_change`, `sync_next_steps`, `update_next_step`), almacenamiento de PATs solo por hash SHA-256 y callables `createPersonalToken`, `listMyTokens` y `revokePersonalToken` (4 tests de integración con cliente MCP oficial).
+
 ## [0.1.0] - 2026-12-24
 
 Versión inicial de **redes-board**. Documentación base del proyecto orientada a humanos y agentes IA.

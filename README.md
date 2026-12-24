@@ -1,6 +1,6 @@
 # redes-board
 
-**v0.1.0**
+**v0.2.0**
 
 Proyecto gestionado con el framework **El DT** (`framework_version: 2.2.2`, modo `consumer`, postura `team`, uso `app`).
 
@@ -20,7 +20,7 @@ Proyecto gestionado con el framework **El DT** (`framework_version: 2.2.2`, modo
 
 ## Qué trae
 
-- **v0.1.0:** documentación base orientada a humanos y agentes IA (charter, visión general y roadmap, modelo operativo Paid + Orgánico, arquitectura Firebase + MCP remoto, esquema Firestore, contrato MCP, contrato UI, guía de integración, ADR y glosario). Historial completo en [CHANGELOG.md](CHANGELOG.md).
+- **v0.2.0:** monorepo npm (`packages/shared`, `functions`, `apps/web`, `skills-pack`), esquemas Zod/TS compartidos, Firestore Rules e índices compuestos, servidor MCP remoto Streamable HTTP (`POST /mcp` con 9 tools) y auth por PAT revocable — todo verificado contra emulador local. Historial completo en [CHANGELOG.md](CHANGELOG.md).
 
 ## Ritual diario
 

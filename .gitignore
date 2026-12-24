@@ -89,3 +89,15 @@ tools/**/out/
 
 # Impeccable — cache local del detector
 .impeccable/hook.cache.json
+
+# Firebase local / emulators
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+pubsub-debug.log*
+
+# Workspace builds
+packages/*/dist/
+functions/lib/
+apps/*/dist/

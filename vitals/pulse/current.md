@@ -1,12 +1,12 @@
 # Pulse — puntero actual
 
-**Último pulse_id:** `dt-20261224-001`
+**Último pulse_id:** `dt-20261224-002`
 
-**Versión proyecto:** 0.1.0
+**Versión proyecto:** 0.2.0
 
 **Versión framework DT:** 2.2.2
 
-**Resumen:** Versión inicial `v0.1.0` con la documentación base de **redes-board** (charter, visión general, modelo operativo Paid + Orgánico, arquitectura Firebase + MCP remoto, esquema Firestore, contrato MCP, contrato UI, guía de integración, ADR-008 y glosario).
+**Resumen:** `v0.2.0` — Etapas 1 y 2 completadas: monorepo (`@redes-board/shared`, `functions`, `apps/web`, `skills-pack`), `firestore.rules` e índices, servidor MCP remoto Streamable HTTP (9 tools) y auth PAT probados contra emulador local.
 
 **Proyecto / contexto Git:** `redes-board` (`origin`: `https://github.com/cuchuseco/redes-board.git`, `dt-upstream`: `El-DT-Lightweight-Army`)
 

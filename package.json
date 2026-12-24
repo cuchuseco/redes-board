@@ -1,0 +1,29 @@
+{
+  "name": "redes-board",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "functions",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @redes-board/shared && npm run build -w @redes-board/functions && npm run build -w @redes-board/web",
+    "typecheck": "npm run typecheck -w @redes-board/shared && npm run typecheck -w @redes-board/functions && npm run typecheck -w @redes-board/web",
+    "test:shared": "npm run test -w @redes-board/shared",
+    "test:rules:run": "vitest run --config vitest.rules.config.ts",
+    "test:rules": "npx -y firebase-tools@latest emulators:exec --only firestore --project demo-redes-board \"npm run test:rules:run\"",
+    "test:functions:run": "npm run test -w @redes-board/functions",
+    "test:functions": "npx -y firebase-tools@latest emulators:exec --only firestore --project demo-redes-board \"npm run test:functions:run\"",
+    "test": "npm run test:shared && npm run test:rules && npm run test:functions",
+    "emulators": "npx -y firebase-tools@latest emulators:start --project demo-redes-board"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^4.0.1",
+    "@types/node": "^22.10.0",
+    "firebase": "^11.0.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

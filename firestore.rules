@@ -1,0 +1,478 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model (canonical ref: docs/03_reference/modelo-datos-firestore.md, DOC-REF-024)
+// ===============================================================
+//
+// Collection: members/{uid}
+//   - uid: string (required, immutable, equals doc ID)
+//   - name: string (required, 1..80 chars)
+//   - email: string (required, valid email)
+//   - role: string (required, 'admin' | 'paid' | 'organic')
+//   - active: bool (required)
+//   - createdAt: timestamp (required, immutable)
+//   - updatedAt: timestamp (required)
+//
+// Collection: api_tokens/{tokenHash}
+//   - Server-only collection (Admin SDK via Callables / MCP). All client access denied.
+//
+// Collection: clients/{clientId}
+//   - clientId: string (required, immutable, slug ^[a-z0-9-]+$, equals doc ID)
+//   - name: string (required, 1..80 chars)
+//   - hubClientId: string | null (optional)
+//   - driveUrl: string | null (optional, https URL)
+//   - notes: string | null (optional, <= 1000 chars)
+//   - createdBy: string (required, immutable, equals auth.uid on create)
+//   - createdAt: timestamp (required, immutable)
+//   - updatedAt: timestamp (required)
+//
+// Collection: initiatives/{initiativeId}
+//   - initiativeId: string (required, immutable, equals doc ID and '<clientId>__<slug>')
+//   - clientId: string (required, immutable, slug)
+//   - slug: string (required, immutable, slug)
+//   - vertical: string (required, immutable, 'paid_media' | 'social_organic')
+//   - title: string (required, 1..120 chars)
+//   - ownerId: string (required)
+//   - collaboratorIds: list<string> (required)
+//   - status: string (required, 'briefing' | 'active' | 'paused' | 'review' | 'closed')
+//   - health: string (required, 'on_track' | 'attention' | 'blocked')
+//   - currentStateSummary: string (required, <= 2000 chars)
+//   - links: list<map> (required)
+//   - paid: map | null (required when vertical == 'paid_media', must be null otherwise)
+//   - organic: map | null (required when vertical == 'social_organic', must be null otherwise)
+//   - lastChangeAt: timestamp | null (required)
+//   - lastChangeById: string | null (required)
+//   - lastChangeByName: string | null (required)
+//   - lastChangeSummary: string | null (required, <= 200 chars)
+//   - openNextStepsCount: int >= 0 (required)
+//   - suggestedNextStepsCount: int >= 0 (required)
+//   - highPriorityStepsCount: int >= 0 (required)
+//   - createdAt: timestamp (required, immutable)
+//   - updatedAt: timestamp (required)
+//
+// Subcollection: initiatives/{initiativeId}/changes/{changeId} (append-only)
+//   - occurredAt: timestamp (required)
+//   - createdAt: timestamp (required)
+//   - actorId: string (required, equals auth.uid from web client)
+//   - actorName: string (required, 1..80 chars)
+//   - platformActorName: null (from web client; non-null only via Admin SDK platform_audit)
+//   - source: string (required, 'web_ui' from web client)
+//   - ide: string (required, 'web' from web client)
+//   - category: string (required, 'brief'|'config'|'budget'|'creative'|'grid'|'analysis'|'decision'|'status')
+//   - summary: string (required, 1..240 chars)
+//   - details: string | null (optional, <= 4000 chars)
+//
+// Subcollection: initiatives/{initiativeId}/next_steps/{stepId}
+//   - dedupeKey: string (required, immutable, slug, equals doc ID)
+//   - title: string (required, 1..200 chars)
+//   - rationale: string | null (optional, <= 1000 chars)
+//   - priority: string (required, 'high' | 'medium' | 'low')
+//   - status: string (required, 'suggested' | 'accepted' | 'done' | 'dismissed')
+//   - origin: string (required, 'ai_suggested' | 'human')
+//   - assigneeId: string | null (optional)
+//   - dueDate: string | null (optional, YYYY-MM-DD)
+//   - createdBy: string (required, immutable, equals auth.uid on create)
+//   - createdAt: timestamp (required, immutable)
+//   - updatedAt: timestamp (required)
+//   - completedBy: string | null (optional)
+//   - completedAt: timestamp | null (optional)
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function memberPath(uid) {
+      return /databases/$(database)/documents/members/$(uid);
+    }
+
+    function isActiveMember() {
+      return isAuthenticated()
+        && exists(memberPath(request.auth.uid))
+        && get(memberPath(request.auth.uid)).data.active == true;
+    }
+
+    function isAdmin() {
+      return isActiveMember()
+        && get(memberPath(request.auth.uid)).data.role == 'admin';
+    }
+
+    function isNonEmptyString(val, maxLen) {
+      return val is string && val.size() >= 1 && val.size() <= maxLen;
+    }
+
+    function isNullableString(val, maxLen) {
+      return val == null || (val is string && val.size() <= maxLen);
+    }
+
+    function isSlug(val) {
+      return val is string
+        && val.size() >= 1
+        && val.size() <= 80
+        && val.matches('^[a-z0-9-]+$');
+    }
+
+    function isValidEmail(val) {
+      return val is string
+        && val.size() >= 3
+        && val.size() <= 254
+        && val.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    function isHttpsUrl(val) {
+      return val is string
+        && val.size() <= 2048
+        && val.matches('^https://.*');
+    }
+
+    function isNullableHttpsUrl(val) {
+      return val == null || isHttpsUrl(val);
+    }
+
+    function isNullableIsoDate(val) {
+      return val == null
+        || (val is string && val.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'));
+    }
+
+    function isNonNegativeInt(val) {
+      return val is int && val >= 0;
+    }
+
+    function isValidRole(val) {
+      return val in ['admin', 'paid', 'organic'];
+    }
+
+    function isValidVertical(val) {
+      return val in ['paid_media', 'social_organic'];
+    }
+
+    function isValidStatus(val) {
+      return val in ['briefing', 'active', 'paused', 'review', 'closed'];
+    }
+
+    function isValidHealth(val) {
+      return val in ['on_track', 'attention', 'blocked'];
+    }
+
+    function isValidChangeCategory(val) {
+      return val in [
+        'brief',
+        'config',
+        'budget',
+        'creative',
+        'grid',
+        'analysis',
+        'decision',
+        'status'
+      ];
+    }
+
+    function isValidStepPriority(val) {
+      return val in ['high', 'medium', 'low'];
+    }
+
+    function isValidStepStatus(val) {
+      return val in ['suggested', 'accepted', 'done', 'dismissed'];
+    }
+
+    function isValidStepOrigin(val) {
+      return val in ['ai_suggested', 'human'];
+    }
+
+    // ===============================================================
+    // Validator Functions (used on BOTH create and update)
+    // ===============================================================
+
+    function isValidMember(data, uid) {
+      return data.keys().hasAll([
+          'uid',
+          'name',
+          'email',
+          'role',
+          'active',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'name',
+          'email',
+          'role',
+          'active',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.uid == uid
+        && isNonEmptyString(data.name, 80)
+        && isValidEmail(data.email)
+        && isValidRole(data.role)
+        && data.active is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidClient(data, clientId) {
+      return data.keys().hasAll([
+          'clientId',
+          'name',
+          'createdBy',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'clientId',
+          'name',
+          'hubClientId',
+          'driveUrl',
+          'notes',
+          'createdBy',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isSlug(clientId)
+        && data.clientId == clientId
+        && isNonEmptyString(data.name, 80)
+        && (!('hubClientId' in data) || isNullableString(data.hubClientId, 120))
+        && (!('driveUrl' in data) || isNullableHttpsUrl(data.driveUrl))
+        && (!('notes' in data) || isNullableString(data.notes, 1000))
+        && isNonEmptyString(data.createdBy, 128)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function hasValidVerticalPayload(data) {
+      return (data.vertical == 'paid_media' && data.paid is map && data.organic == null)
+        || (data.vertical == 'social_organic' && data.organic is map && data.paid == null);
+    }
+
+    function isValidInitiative(data, initiativeId) {
+      return data.keys().hasAll([
+          'initiativeId',
+          'clientId',
+          'slug',
+          'vertical',
+          'title',
+          'ownerId',
+          'collaboratorIds',
+          'status',
+          'health',
+          'currentStateSummary',
+          'links',
+          'paid',
+          'organic',
+          'lastChangeAt',
+          'lastChangeById',
+          'lastChangeByName',
+          'lastChangeSummary',
+          'openNextStepsCount',
+          'suggestedNextStepsCount',
+          'highPriorityStepsCount',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'initiativeId',
+          'clientId',
+          'slug',
+          'vertical',
+          'title',
+          'ownerId',
+          'collaboratorIds',
+          'status',
+          'health',
+          'currentStateSummary',
+          'links',
+          'paid',
+          'organic',
+          'lastChangeAt',
+          'lastChangeById',
+          'lastChangeByName',
+          'lastChangeSummary',
+          'openNextStepsCount',
+          'suggestedNextStepsCount',
+          'highPriorityStepsCount',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isSlug(data.clientId)
+        && isSlug(data.slug)
+        && data.initiativeId == initiativeId
+        && initiativeId == data.clientId + '__' + data.slug
+        && isValidVertical(data.vertical)
+        && isNonEmptyString(data.title, 120)
+        && isNonEmptyString(data.ownerId, 128)
+        && data.collaboratorIds is list
+        && data.collaboratorIds.size() <= 30
+        && isValidStatus(data.status)
+        && isValidHealth(data.health)
+        && data.currentStateSummary is string
+        && data.currentStateSummary.size() <= 2000
+        && data.links is list
+        && data.links.size() <= 30
+        && hasValidVerticalPayload(data)
+        && (data.lastChangeAt == null || data.lastChangeAt is timestamp)
+        && isNullableString(data.lastChangeById, 128)
+        && isNullableString(data.lastChangeByName, 80)
+        && isNullableString(data.lastChangeSummary, 200)
+        && isNonNegativeInt(data.openNextStepsCount)
+        && isNonNegativeInt(data.suggestedNextStepsCount)
+        && isNonNegativeInt(data.highPriorityStepsCount)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWebChange(data) {
+      return data.keys().hasAll([
+          'occurredAt',
+          'createdAt',
+          'actorId',
+          'actorName',
+          'source',
+          'ide',
+          'category',
+          'summary'
+        ])
+        && data.keys().hasOnly([
+          'occurredAt',
+          'createdAt',
+          'actorId',
+          'actorName',
+          'platformActorName',
+          'source',
+          'ide',
+          'category',
+          'summary',
+          'details'
+        ])
+        && data.occurredAt is timestamp
+        && data.createdAt is timestamp
+        && data.actorId == request.auth.uid
+        && isNonEmptyString(data.actorName, 80)
+        && (!('platformActorName' in data) || data.platformActorName == null)
+        && data.source == 'web_ui'
+        && data.ide == 'web'
+        && isValidChangeCategory(data.category)
+        && isNonEmptyString(data.summary, 240)
+        && (!('details' in data) || isNullableString(data.details, 4000));
+    }
+
+    function isValidNextStep(data, stepId) {
+      return data.keys().hasAll([
+          'dedupeKey',
+          'title',
+          'priority',
+          'status',
+          'origin',
+          'createdBy',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'dedupeKey',
+          'title',
+          'rationale',
+          'priority',
+          'status',
+          'origin',
+          'assigneeId',
+          'dueDate',
+          'createdBy',
+          'createdAt',
+          'updatedAt',
+          'completedBy',
+          'completedAt'
+        ])
+        && isSlug(stepId)
+        && data.dedupeKey == stepId
+        && isNonEmptyString(data.title, 200)
+        && (!('rationale' in data) || isNullableString(data.rationale, 1000))
+        && isValidStepPriority(data.priority)
+        && isValidStepStatus(data.status)
+        && isValidStepOrigin(data.origin)
+        && (!('assigneeId' in data) || isNullableString(data.assigneeId, 128))
+        && (!('dueDate' in data) || isNullableIsoDate(data.dueDate))
+        && isNonEmptyString(data.createdBy, 128)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && (!('completedBy' in data) || isNullableString(data.completedBy, 128))
+        && (!('completedAt' in data) || data.completedAt == null || data.completedAt is timestamp);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /members/{uid} {
+      allow read: if isActiveMember();
+      allow create: if isAdmin() && isValidMember(request.resource.data, uid);
+      allow update: if isAdmin()
+        && isValidMember(request.resource.data, uid)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if false;
+    }
+
+    match /api_tokens/{tokenHash} {
+      allow read, write: if false;
+    }
+
+    match /clients/{clientId} {
+      allow read: if isActiveMember();
+      allow create: if isActiveMember()
+        && isValidClient(request.resource.data, clientId)
+        && request.resource.data.createdBy == request.auth.uid;
+      allow update: if isActiveMember()
+        && isValidClient(request.resource.data, clientId)
+        && request.resource.data.clientId == resource.data.clientId
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isAdmin();
+    }
+
+    match /initiatives/{initiativeId} {
+      allow read: if isActiveMember();
+      allow create: if isActiveMember()
+        && isValidInitiative(request.resource.data, initiativeId);
+      allow update: if isActiveMember()
+        && isValidInitiative(request.resource.data, initiativeId)
+        && request.resource.data.initiativeId == resource.data.initiativeId
+        && request.resource.data.clientId == resource.data.clientId
+        && request.resource.data.slug == resource.data.slug
+        && request.resource.data.vertical == resource.data.vertical
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isAdmin();
+
+      match /changes/{changeId} {
+        allow read: if isActiveMember();
+        allow create: if isActiveMember()
+          && isValidWebChange(request.resource.data);
+        allow update, delete: if false;
+      }
+
+      match /next_steps/{stepId} {
+        allow read: if isActiveMember();
+        allow create: if isActiveMember()
+          && isValidNextStep(request.resource.data, stepId)
+          && request.resource.data.createdBy == request.auth.uid;
+        allow update: if isActiveMember()
+          && isValidNextStep(request.resource.data, stepId)
+          && request.resource.data.dedupeKey == resource.data.dedupeKey
+          && request.resource.data.createdBy == resource.data.createdBy
+          && request.resource.data.createdAt == resource.data.createdAt;
+        allow delete: if isAdmin();
+      }
+    }
+
+    // Default deny for any undeclared path
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
