@@ -1,6 +1,6 @@
 {
   "name": "redes-board",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -12,11 +12,13 @@
     "build": "npm run build -w @redes-board/shared && npm run build -w @redes-board/functions && npm run build -w @redes-board/web",
     "typecheck": "npm run typecheck -w @redes-board/shared && npm run typecheck -w @redes-board/functions && npm run typecheck -w @redes-board/web",
     "test:shared": "npm run test -w @redes-board/shared",
+    "test:web": "npm run test -w @redes-board/web",
     "test:rules:run": "vitest run --config vitest.rules.config.ts",
     "test:rules": "npx -y firebase-tools@latest emulators:exec --only firestore --project demo-redes-board \"npm run test:rules:run\"",
     "test:functions:run": "npm run test -w @redes-board/functions",
     "test:functions": "npx -y firebase-tools@latest emulators:exec --only firestore --project demo-redes-board \"npm run test:functions:run\"",
-    "test": "npm run test:shared && npm run test:rules && npm run test:functions",
+    "test": "npm run test:shared && npm run test:web && npm run test:rules && npm run test:functions",
+    "seed:emulator": "node scripts/seed-emulator.mjs",
     "emulators": "npx -y firebase-tools@latest emulators:start --project demo-redes-board"
   },
   "devDependencies": {

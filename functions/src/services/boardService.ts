@@ -1,6 +1,7 @@
 import { Timestamp, type Firestore } from 'firebase-admin/firestore';
 import {
   buildInitiativeId,
+  computeNextStepCounters,
   deriveDedupeKey,
   GetInitiativeInputSchema,
   isInitiativeStale,
@@ -17,43 +18,8 @@ import {
 import type { MemberContext } from '../auth/tokens.js';
 import { McpToolError } from '../errors.js';
 
-interface NextStepCounters {
-  openNextStepsCount: number;
-  suggestedNextStepsCount: number;
-  highPriorityStepsCount: number;
-}
-
 function isOpenStepStatus(status: NextStepStatus): boolean {
   return status === 'suggested' || status === 'accepted';
-}
-
-function computeNextStepCounters(
-  steps: Array<{ status?: string; priority?: string }>
-): NextStepCounters {
-  let openNextStepsCount = 0;
-  let suggestedNextStepsCount = 0;
-  let highPriorityStepsCount = 0;
-
-  for (const step of steps) {
-    if (step.status === 'suggested') {
-      openNextStepsCount += 1;
-      suggestedNextStepsCount += 1;
-      if (step.priority === 'high') {
-        highPriorityStepsCount += 1;
-      }
-    } else if (step.status === 'accepted') {
-      openNextStepsCount += 1;
-      if (step.priority === 'high') {
-        highPriorityStepsCount += 1;
-      }
-    }
-  }
-
-  return {
-    openNextStepsCount,
-    suggestedNextStepsCount,
-    highPriorityStepsCount
-  };
 }
 
 function mergeLinksByUrl(existing: LinkItem[], incoming: LinkItem[]): LinkItem[] {

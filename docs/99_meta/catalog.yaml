@@ -3,7 +3,7 @@
 # Convención id: DOC-<DOMINIO>-<NNN> — ver id-registry.md
 
 version: 1
-updated: "2026-12-24"
+updated: "2026-12-25"
 documents:
   - id: DOC-ARCH-002
     title: "Arquitectura de la capacidad Atelier"
@@ -75,6 +75,11 @@ documents:
     path: 03_reference/marca-proyecto.md
     type: reference
     tags: [design, brand, reference]
+  - id: DOC-DESIGN-003
+    title: "redes-board — Ficha de marca"
+    path: 03_reference/marca.md
+    type: reference
+    tags: [brand, redes-board, design]
   - id: DOC-GLOSS-001
     title: "Glosario y taxonomía de redes-board"
     path: 07_glossary/glosario-redes-board.md

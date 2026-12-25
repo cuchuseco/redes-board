@@ -1,0 +1,101 @@
+/* Central design tokens — source of truth: docs/03_reference/marca.md (DOC-DESIGN-003) */
+
+:root {
+  /* Fonts */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Surfaces */
+  --color-canvas: #f5f7fa;
+  --color-sidebar: #eef1f6;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f8fafc;
+  --color-surface-hover: #f1f5f9;
+  --color-surface-active: #e2e8f0;
+
+  /* Borders */
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+
+  /* Text (AA >= 4.5:1 on white/canvas) */
+  --color-text: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #5b697c;
+
+  /* Primary Accent */
+  --color-accent: #1d4ed8;
+  --color-accent-hover: #1e40af;
+  --color-accent-soft: #eff6ff;
+  --color-accent-ink: #1e3a8a;
+  --color-accent-border: #bfdbfe;
+
+  /* Semantic: Verticals */
+  --color-paid: #1d4ed8;
+  --color-paid-bg: #eff6ff;
+  --color-paid-border: #bfdbfe;
+
+  --color-organic: #0f766e;
+  --color-organic-bg: #f0fdfa;
+  --color-organic-border: #99f6e4;
+
+  /* Semantic: Health */
+  --color-success: #047857;
+  --color-success-bg: #ecfdf5;
+  --color-success-border: #a7f3d0;
+
+  --color-warning: #b45309;
+  --color-warning-bg: #fffbeb;
+  --color-warning-border: #fde68a;
+
+  --color-danger: #b91c1c;
+  --color-danger-bg: #fef2f2;
+  --color-danger-border: #fecaca;
+  --color-danger-hover: #991b1b;
+
+  /* Semantic: AI Suggested & Stale */
+  --color-ai: #6d28d9;
+  --color-ai-bg: #f5f3ff;
+  --color-ai-border: #ddd6fe;
+
+  --color-stale: #c2410c;
+  --color-stale-bg: #fff7ed;
+  --color-stale-border: #fed7aa;
+
+  /* Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.875rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.625rem;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  /* Shadows (offset + soft blur, restrained Operate depth) */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.12), 0 2px 6px -1px rgba(15, 23, 42, 0.06);
+
+  /* Layout */
+  --sidebar-width: 240px;
+  --topbar-height: 56px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+}

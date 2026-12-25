@@ -1,12 +1,12 @@
 # Pulse — puntero actual
 
-**Último pulse_id:** `dt-20261224-002`
+**Último pulse_id:** `dt-20261225-001`
 
-**Versión proyecto:** 0.2.0
+**Versión proyecto:** 0.3.0
 
 **Versión framework DT:** 2.2.2
 
-**Resumen:** `v0.2.0` — Etapas 1 y 2 completadas: monorepo (`@redes-board/shared`, `functions`, `apps/web`, `skills-pack`), `firestore.rules` e índices, servidor MCP remoto Streamable HTTP (9 tools) y auth PAT probados contra emulador local.
+**Resumen:** `v0.3.0` — Etapa 3 completada: dashboard web SPA (`apps/web`) con 6 rutas, Google Sign-In, tablero con filtros y `staleness`, gestión de PATs y snippets multi-IDE, ficha de marca `DOC-DESIGN-003` (`draft`), `computeNextStepCounters` compartido y seed local de emuladores.
 
 **Proyecto / contexto Git:** `redes-board` (`origin`: `https://github.com/cuchuseco/redes-board.git`, `dt-upstream`: `El-DT-Lightweight-Army`)
 

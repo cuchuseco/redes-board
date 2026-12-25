@@ -1,6 +1,6 @@
 # redes-board
 
-**v0.2.0**
+**v0.3.0**
 
 Proyecto gestionado con el framework **El DT** (`framework_version: 2.2.2`, modo `consumer`, postura `team`, uso `app`).
 
@@ -20,7 +20,7 @@ Proyecto gestionado con el framework **El DT** (`framework_version: 2.2.2`, modo
 
 ## Qué trae
 
-- **v0.2.0:** monorepo npm (`packages/shared`, `functions`, `apps/web`, `skills-pack`), esquemas Zod/TS compartidos, Firestore Rules e índices compuestos, servidor MCP remoto Streamable HTTP (`POST /mcp` con 9 tools) y auth por PAT revocable — todo verificado contra emulador local. Historial completo en [CHANGELOG.md](CHANGELOG.md).
+- **v0.3.0:** dashboard web operativo (`apps/web`, Etapa 3) con las 6 rutas de `DOC-REF-026`, Google Sign-In, toggle *Mis iniciativas* / *Todo el equipo*, filtros y alertas de `staleness`, gestión de PATs y snippets multi-IDE, ficha de marca `DOC-DESIGN-003` (`draft`) y seed sintético de emuladores. Historial completo en [CHANGELOG.md](CHANGELOG.md).
 
 ## Ritual diario
 

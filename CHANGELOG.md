@@ -7,6 +7,13 @@ Cada `/guardar` que bumpéa agrega una entrada acá y publica la misma nota en [
 Las notas salen del tag y del commit de esa versión. No hay releases inventados para números que no se taguearon.
 
 
+## [0.3.0] - 2026-12-25
+
+Minor. Dashboard web operativo (`apps/web`, Etapa 3), ficha de marca inicial y seed sintético de emuladores.
+
+- **Dashboard web (`apps/web`, Etapa 3):** SPA React + Vite con las 6 rutas de `DOC-REF-026` (`/login`, `/`, `/initiatives/:id`, `/clients`, `/settings/mcp`, `/settings/team`), Google Sign-In con control de miembro activo/dominio, toggle *Mis iniciativas* / *Todo el equipo*, alertas de `staleness` (> 7 días), acciones 1 clic en `next_steps` con distinción `Sugerido por IA` vs `Confirmado / Humano`, bitácora append-only y emisión/revocación de PATs con snippets para Claude Code, Cursor y Antigravity.
+- **Marca, reutilización y pruebas:** ficha de marca inicial `DOC-DESIGN-003` (`docs/03_reference/marca.md`, `draft`), `computeNextStepCounters` compartido en `@redes-board/shared`, script de seed sintético (`scripts/seed-emulator.mjs`) y 7 tests unitarios web (`npm run test:web`).
+
 ## [0.2.0] - 2026-12-24
 
 Minor. Base del monorepo, contratos Firestore y servidor MCP remoto listos y probados contra emulador local.

@@ -94,3 +94,38 @@ export function isInitiativeStale(
   const elapsedMs = now.getTime() - referenceDate.getTime();
   return elapsedMs >= staleDays * MS_PER_DAY;
 }
+
+export interface NextStepCounters {
+  openNextStepsCount: number;
+  suggestedNextStepsCount: number;
+  highPriorityStepsCount: number;
+}
+
+export function computeNextStepCounters(
+  steps: Array<{ status?: string; priority?: string }>
+): NextStepCounters {
+  let openNextStepsCount = 0;
+  let suggestedNextStepsCount = 0;
+  let highPriorityStepsCount = 0;
+
+  for (const step of steps) {
+    if (step.status === 'suggested') {
+      openNextStepsCount += 1;
+      suggestedNextStepsCount += 1;
+      if (step.priority === 'high') {
+        highPriorityStepsCount += 1;
+      }
+    } else if (step.status === 'accepted') {
+      openNextStepsCount += 1;
+      if (step.priority === 'high') {
+        highPriorityStepsCount += 1;
+      }
+    }
+  }
+
+  return {
+    openNextStepsCount,
+    suggestedNextStepsCount,
+    highPriorityStepsCount
+  };
+}

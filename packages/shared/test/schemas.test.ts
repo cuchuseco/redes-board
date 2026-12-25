@@ -3,6 +3,7 @@ import {
   buildInitiativeId,
   ChangeSchema,
   ClientSchema,
+  computeNextStepCounters,
   deriveDedupeKey,
   GetInitiativeInputSchema,
   InitiativeSchema,
@@ -49,6 +50,23 @@ describe('utils', () => {
     expect(
       isInitiativeStale({ status: 'review', lastChangeAt: null, createdAt: sixDaysAgo }, NOW)
     ).toBe(false);
+  });
+
+  it('calcula contadores de próximos pasos abiertos, sugeridos y alta prioridad', () => {
+    expect(
+      computeNextStepCounters([
+        { status: 'suggested', priority: 'high' },
+        { status: 'suggested', priority: 'low' },
+        { status: 'accepted', priority: 'high' },
+        { status: 'accepted', priority: 'medium' },
+        { status: 'done', priority: 'high' },
+        { status: 'dismissed', priority: 'high' }
+      ])
+    ).toEqual({
+      openNextStepsCount: 4,
+      suggestedNextStepsCount: 2,
+      highPriorityStepsCount: 2
+    });
   });
 });
 
